@@ -1,0 +1,548 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width , initial-scale=1.0" />
+    <title>منصة تعلم الويب - Abdulrahman Marshoud</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css3.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <!-- القائمة الجانبية -->
+    <aside class="sidebar" id="sidebar">
+        <div class="logo">
+            <h2><i class="fas fa-code"></i> WebDev Pro</h2>
+            <p>منصة عبدالرحمن مرشد</p>
+        </div>
+
+        <div class="search-container">
+            <input type="text" id="search" placeholder="ابحث عن أي درس أو كود..." onkeyup="searchContent()">
+            <i class="fas fa-search search-icon"></i>
+        </div>
+
+        <div class="social-links">
+            <a href="https://wa.me/966XXXXXXXXX" target="_blank" class="whatsapp"><i class="fab fa-whatsapp"></i></a>
+            <a href="https://youtube.com/@AbdulrahmanMarshoud" target="_blank" class="youtube"><i class="fab fa-youtube"></i></a>
+            <a href="https://twitter.com/AMarshoud" target="_blank" class="twitter"><i class="fab fa-twitter"></i></a>
+            <a href="https://instagram.com/abdulrahman.marshoud" target="_blank" class="instagram"><i class="fab fa-instagram"></i></a>
+            <a href="https://tiktok.com/@abdulrahman.marshoud" target="_blank" class="tiktok"><i target="_blank" class="tiktok"><i class="fab fa-tiktok"></i></a>
+        </div>
+
+        <h3>المحتوى التعليمي</h3>
+        <ul id="menu">
+            <li onclick="goTo(0)" data-keywords="مقدمة تعريف ويب"><i class="fas fa-home"></i> المقدمة والتعريف</li>
+            <li onclick="goTo(1)" data-keywords="ويب تعريف ماهية"><i class="fas fa-question"></i> ما هي برمجة الويب؟</li>
+            <li onclick="goTo(2)" data-keywords="كيف يعمل الويب طلب استجابة"><i class="fas fa-cogs"></i> كيف يعمل الويب؟</li>
+            <li onclick="goTo(3)" data-keywords="HTML بناء هيكل"><i class="fab fa-html5"></i> HTML - لغة البناء</li>
+            <li onclick="goTo(4)" data-keywords="CSS تصميم تنسيق"><i class="fab fa-css3-alt"></i> CSS - لغة التنسيق</li>
+            <li onclick="goTo(5)" data-keywords="JavaScript تفاعل ديناميكي"><i class="fab fa-js"></i> JavaScript - لغة التفاعل</li>
+            <li onclick="goTo(6)" data-keywords="Front-End واجهة مستخدم"><i class="fas fa-laptop"></i> Front-End التطوير</li>
+            <li onclick="goTo(7)" data-keywords="Back-End خادم قاعدة بيانات"><i class="fas fa-server"></i> Back-End التطوير</li>
+            <li onclick="goTo(8)" data-keywords="قواعد بيانات MySQL MongoDB"><i class="fas fa-database"></i> قواعد البيانات</li>
+            <li onclick="goTo(9)" data-keywords="React Vue Angular"><i class="fab fa-react"></i> أطر العمل الحديثة</li>
+            <li onclick="goTo(10)" data-keywords="Node.js Express PHP"><i class="fab fa-node-js"></i> لغات الخادم</li>
+            <li onclick="goTo(11)" data-keywords="Git GitHub تحكم"><i class="fab fa-git-alt"></i> Git و GitHub</li>
+            <li onclick="goTo(12)" data-keywords="API RESTful"><i class="fas fa-plug"></i> واجهات البرمجة API</li>
+            <li onclick="goTo(13)" data-keywords="أمثلة عملية مشاريع"><i class="fas fa-project-diagram"></i> أمثلة عملية</li>
+            <li onclick="goTo(14)" data-keywords="احتراف تطوير وظيفة"><i class="fas fa-graduation-cap"></i> طريق الاحتراف</li>
+            <li onclick="goTo(15)" data-keywords="مصادر مواقع كتب"><i class="fas fa-book"></i> المصادر والمراجع</li>
+        </ul>
+
+        <div class="contact-info">
+            <h4>للتواصل مع عبدالرحمن مرشد:</h4>
+            <p><i class="fab fa-whatsapp"></i> <a href="https://wa.me/967775331787" target="_blank">واتساب: اضغط هنا</a></p>
+            <p><i class="fas fa-envelope"></i> Email: abdulrahman1201209@google.com</p>
+        </div>
+    </aside>
+
+    <!-- المحتوى الرئيسي -->
+    <div class="content">
+        <header class="main-header">
+            <button class="menu-btn" onclick="toggleMenu()">☰</button>
+            <div class="header-content">
+                <h1>دليل برمجة تطبيقات الويب الشامل</h1>
+                <p class="subtitle">من الصفر إلى الاحتراف – منصة تعليمية عربية متكاملة</p>
+                <div class="author">✍️ إعداد وتقديم: <span>عبدالرحمن مرشد (Abdulrahman Marshoud)</span></div>
+                <div class="header-links">
+                    <a href="https://wa.me/966XXXXXXXXX" target="_blank" class="contact-btn whatsapp"><i class="fab fa-whatsapp"></i> تواصل عبر واتساب</a>
+                    <a href="https://youtube.com/@AbdulrahmanMarshoud" target="_blank" class="youtube-btn"><i class="fab fa-youtube"></i> اشترك في القناة</a>
+                </div>
+            </div>
+        </header>
+
+        <!-- شريط التقدم -->
+        <div class="progress">
+            <div id="progress-bar"></div>
+        </div>
+
+        <main>
+            <!-- الصفحة 1: المقدمة -->
+            <section class="page active">
+                <h2><i class="fas fa-home"></i> المقدمة والتعريف بعالم الويب</h2>
+                <div class="video-container">
+                    <a href="https://youtube.com/watch?v=introduction-web" target="_blank" class="video-link">
+                        <i class="fab fa-youtube"></i> اضغط هنا لمشاهدة شرح الفيديو
+                    </a>
+                </div>
+                <p>مرحباً بك في منصة تعلم برمجة الويب الشاملة! أنا <strong>عبدالرحمن مرشد</strong>، وسأكون مرشدك في رحلتك لاحتراف تطوير الويب.</p>
+
+                <div class="info-box">
+                    <h3>لماذا برمجة الويب؟</h3>
+                    <ul>
+                        <li>أكثر من 1.8 مليار موقع إلكتروني على الإنترنت</li>
+                        <li>فرص عمل هائلة برواتب تصل إلى 150,000$ سنوياً</li>
+                        <li>يعمل من أي مكان في العالم (عمل عن بعد)</li>
+                        <li>مجال متجدد دائماً مع تكنولوجيا متطورة</li>
+                    </ul>
+                </div>
+
+                <div class="code-example">
+                    <h3>مثال على صفحة ويب بسيطة:</h3>
+                    <pre><code class="language-html">&lt;!DOCTYPE html&gt;
+&lt;html lang="ar"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;أول صفحة ويب لي&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;مرحباً بعالم الويب!&lt;/h1&gt;
+    &lt;p&gt;هذه أول صفحة ويب أقوم بإنشائها&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+                </div>
+
+                <div class="resources">
+                    <h3>مصادر إضافية:</h3>
+                    <ul>
+                        <li><a href="https://developer.mozilla.org/ar/docs/Learn" target="_blank">MDN Web Docs بالعربية</a></li>
+                        <li><a href="https://www.w3schools.com/" target="_blank">W3Schools - تعليمي تفاعلي</a></li>
+                        <li><a href="https://www.freecodecamp.org/learn/" target="_blank">FreeCodeCamp - دورات مجانية</a></li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- الصفحة 2: ما هي برمجة الويب -->
+            <section class="page">
+                <h2><i class="fas fa-question"></i> ما هي برمجة الويب؟</h2>
+                <div class="video-container">
+                    <a href="https://youtube.com/watch?v=what-is-web-development" target="_blank" class="video-link">
+                        <i class="fab fa-youtube"></i> اضغط هنا لمشاهدة شرح الفيديو
+                    </a>
+                </div>
+                <p>برمجة الويب هي عملية إنشاء تطبيقات تعمل على شبكة الإنترنت، وتنقسم إلى ثلاث فئات رئيسية:</p>
+                <div class="info-box">
+                    <h3>أنواع تطوير الويب:</h3>
+                    <ul>
+                        <li>Front-End: الواجهة الأمامية التي يراها المستخدم</li>
+                        <li>Back-End: الخادم وقواعد البيانات</li>
+                        <li>Full-Stack: الجمع بين الاثنين</li>
+                    </ul>
+                </div>
+                <button onclick="alert('مثال على تفاعل JavaScript!')">زر تجريبي</button>
+            </section>
+
+            <!-- الصفحة 3: كيف يعمل الويب -->
+            <section class="page">
+                <h2><i class="fas fa-cogs"></i> كيف يعمل الويب؟</h2>
+                <div class="video-container">
+                    <a href="https://youtube.com/watch?v=how-web-works" target="_blank" class="video-link">
+                        <i class="fab fa-youtube"></i> اضغط هنا لمشاهدة شرح الفيديو
+                    </a>
+                </div>
+                <p>يعمل الويب بنظام طلب/استجابة بين المتصفح والخادم:</p>
+                <ol>
+                    <li>المستخدم يدخل عنوان URL</li>
+                    <li>DNS يحول الاسم إلى IP</li>
+                    <li>إرسال طلب HTTP للخادم</li>
+                    <li>الخادم يعالج الطلب</li>
+                    <li>إرجاع استجابة للمتصفح</li>
+                    <li>عرض الصفحة للمستخدم</li>
+                </ol>
+            </section>
+
+            <!-- الصفحة 4: HTML -->
+            <section class="page">
+                <h2><i class="fab fa-html5"></i> HTML - لغة بناء الهيكل</h2>
+                <div class="video-container">
+                    <a href="https://youtube.com/watch?v=html-complete-course" target="_blank" class="video-link">
+                        <i class="fab fa-youtube"></i> اضغط هنا لمشاهدة شرح الفيديو الكامل
+                    </a>
+                </div>
+                <p>HTML (HyperText Markup Language) هي لغة ترميز تستخدم لإنشاء هيكل صفحات الويب:</p>
+                <div class="code-example">
+                    <h4>الهيكل الأساسي لأي صفحة HTML5:</h4>
+                    <pre><code class="language-html">&lt;!DOCTYPE html&gt;
+&lt;html lang="ar"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;عنوان الصفحة&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;مرحباً بالعالم!&lt;/h1&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+                </div>
+                <div class="info-box">
+                    <h3>أهم عناصر HTML:</h3>
+                    <ul>
+                        <li>h1 إلى h6: العناوين</li>
+                        <li>p: الفقرات</li>
+                        <li>img: الصور</li>
+                        <li>a: الروابط</li>
+                        <li>ul, ol, li: القوائم</li>
+                        <li>form, input, button: النماذج</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- الصفحة 5: CSS -->
+            <section class="page">
+                <h2><i class="fab fa-css3-alt"></i> CSS - لغة التنسيق والتصميم</h2>
+                <div class="video-container">
+                    <a href="https://youtube.com/watch?v=css-complete-course" target="_blank" class="video-link">
+                        <i class="fab fa-youtube"></i> اضغط هنا لمشاهدة شرح الفيديو الكامل
+                    </a>
+                </div>
+                <p>CSS (Cascading Style Sheets) تستخدم لتنسيق HTML وجعل المواقع جميلة وجذابة:</p>
+                <div class="code-example">
+                    <h4>مثال على CSS أساسي:</h4>
+                    <pre><code class="language-css">body {
+    font-family: 'Arial', sans-serif;
+    background-color: #f0f0f0;
+    margin: 0;
+    padding: 0;
+}
+
+h1 {
+    color: #333;
+    text-align: center;
+}</code></pre>
+                </div>
+                <div class="info-box">
+                    <h3>مفاهيم CSS المهمة:</h3>
+                    <ul>
+                        <li>Selectors: محددات العناصر</li>
+                        <li>Flexbox: تخطيط مرن</li>
+                        <li>Grid: شبكة تخطيط</li>
+                        <li>Media Queries: استعلامات الوسائط</li>
+                        <li>Animations: الرسوم المتحركة</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- الصفحة 6: JavaScript -->
+            <section class="page">
+                <h2><i class="fab fa-js"></i> JavaScript - لغة التفاعل والديناميكية</h2>
+                <div class="video-container">
+                    <a href="https://youtube.com/watch?v=javascript-complete-course" target="_blank" class="video-link">
+                        <i class="fab fa-youtube"></i> اضغط هنا لمشاهدة شرح الفيديو الكامل
+                    </a>
+                </div>
+                <p>JavaScript هي لغة البرمجة الوحيدة التي تعمل في المتصفح، وتُستخدم لإضافة التفاعل والديناميكية للصفحات:</p>
+                <div class="code-example">
+                    <h4>مثال على JavaScript أساسي:</h4>
+                    <pre><code class="language-javascript">// متغيرات
+let name = "أحمد";
+const age = 25;
+
+// دالة
+function greet(name) {
+    return "مرحباً " + name + "!";
+}
+
+// تفاعل مع DOM
+document.getElementById('myButton').addEventListener('click', function() {
+    alert('تم النقر!');
+});</code></pre>
+                </div>
+                <button onclick="alert('JavaScript يعمل! هذه رسالة من كود JavaScript.')">اختبر الكود</button>
+            </section>
+
+            <!-- الصفحة 7: Front-End -->
+            <section class="page">
+                <h2><i class="fas fa-laptop"></i> Front-End التطوير</h2>
+                <div class="video-container">
+                    <a href="https://youtube.com/watch?v=frontend-complete-guide" target="_blank" class="video-link">
+                        <i class="fab fa-youtube"></i> اضغط هنا لمشاهدة شرح الفيديو الكامل
+                    </a>
+                </div>
+                <p>Front-End هو كل ما يراه المستخدم ويتفاعل معه في المتصفح:</p>
+                <div class="info-box">
+                    <h3>مكونات Front-End:</h3>
+                    <ul>
+                        <li>HTML: بناء الهيكل</li>
+                        <li>CSS: التنسيق والتصميم</li>
+                        <li>JavaScript: التفاعل والديناميكية</li>
+                        <li>أطر العمل: React, Vue, Angular</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- الصفحة 8: Back-End -->
+            <section class="page">
+                <h2><i class="fas fa-server"></i> Back-End التطوير</h2>
+                <div class="video-container">
+                    <a href="https://youtube.com/watch?v=backend-complete-guide" target="_blank" class="video-link">
+                        <i class="fab fa-youtube"></i> اضغط هنا لمشاهدة شرح الفيديو الكامل
+                    </a>
+                </div>
+                <p>Back-End هو الجزء الخفي الذي يعمل خلف الكواليس، ويشمل الخادم وقواعد البيانات ومعالجة المنطق:</p>
+                <div class="info-box">
+                    <h3>مكونات Back-End:</h3>
+                    <ul>
+                        <li>الخادم (Server): Apache, Nginx, Node.js</li>
+                        <li>قواعد البيانات: MySQL, MongoDB, PostgreSQL</li>
+                        <li>لغات البرمجة: Node.js, Python, PHP</li>
+                        <li>APIs: RESTful, GraphQL</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- الصفحة 9: قواعد البيانات -->
+            <section class="page">
+                <h2><i class="fas fa-database"></i> قواعد البيانات</h2>
+                <div class="video-container">
+                    <a href="https://youtube.com/watch?v=databases-complete-guide" target="_blank" class="video-link">
+                        <i class="fab fa-youtube"></i> اضغط هنا لمشاهدة شرح الفيديو الكامل
+                    </a>
+                </div>
+                <p>قواعد البيانات هي أنظمة لإدارة وتنظيم البيانات بكفاءة وأمان:</p>
+                <div class="code-example">
+                    <h4>مثال على إنشاء جدول في MySQL:</h4>
+                    <pre><code class="language-sql">CREATE TABLE users (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    email VARCHAR(255) UNIQUE NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);</code></pre>
+                </div>
+                <div class="info-box">
+                    <h3>أنواع قواعد البيانات:</h3>
+                    <ul>
+                        <li>علائقية: MySQL, PostgreSQL</li>
+                        <li>غير علائقية: MongoDB, Redis</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- الصفحة 10: أطر العمل -->
+            <section class="page">
+                <h2><i class="fab fa-react"></i> أطر العمل الحديثة</h2>
+                <div class="video-container">
+                    <a href="https://youtube.com/watch?v=frameworks-guide" target="_blank" class="video-link">
+                        <i class="fab fa-youtube"></i> اضغط هنا لمشاهدة شرح الفيديو الكامل
+                    </a>
+                </div>
+                <p>أطر العمل (Frameworks) تساعد على تسريع التطوير وإدارة المشاريع الكبيرة:</p>
+                <div class="info-box">
+                    <h3>أشهر أطر العمل:</h3>
+                    <ul>
+                        <li>React: مكتبة Facebook</li>
+                        <li>Vue.js: إطار مرن وسهل</li>
+                        <li>Angular: إطار Google الكامل</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- الصفحة 11: لغات الخادم -->
+            <section class="page">
+                <h2><i class="fab fa-node-js"></i> لغات الخادم</h2>
+                <div class="video-container">
+                    <a href="https://youtube.com/watch?v=server-languages-guide" target="_blank" class="video-link">
+                        <i class="fab fa-youtube"></i> اضغط هنا لمشاهدة شرح الفيديو الكامل
+                    </a>
+                </div>
+                <p>لغات الخادم تُستخدم لكتابة المنطق الذي يعمل على الخادم:</p>
+                <div class="code-example">
+                    <h4>مثال على خادم Node.js بسيط:</h4>
+                    <pre><code class="language-javascript">const express = require('express');
+const app = express();
+
+app.get('/', (req, res) => {
+    res.json({ message: 'Hello from Node.js!' });
+});
+
+app.listen(3000, () => {
+    console.log('Server running on port 3000');
+});</code></pre>
+                </div>
+                <div class="info-box">
+                    <h3>أشهر لغات الخادم:</h3>
+                    <ul>
+                        <li>Node.js: JavaScript على الخادم</li>
+                        <li>Python: مع Django أو Flask</li>
+                        <li>PHP: لغة الويب التقليدية</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- الصفحة 12: Git و GitHub -->
+            <section class="page">
+                <h2><i class="fab fa-git-alt"></i> Git و GitHub</h2>
+                <div class="video-container">
+                    <a href="https://youtube.com/watch?v=git-github-guide" target="_blank" class="video-link">
+                        <i class="fab fa-youtube"></i> اضغط هنا لمشاهدة شرح الفيديو الكامل
+                    </a>
+                </div>
+                <p>Git هو نظام التحكم في الإصدارات، بينما GitHub منصة لاستضافة المشاريع:</p>
+                <div class="code-example">
+                    <h4>أوامر Git الأساسية:</h4>
+                    <pre><code class="language-bash"># تهيئة مستودع
+git init
+
+# إضافة ملفات
+git add .
+
+# تثبيت التغييرات
+git commit -m "رسالة التعديل"
+
+# رفع إلى GitHub
+git remote add origin https://github.com/username/repo.git
+git push -u origin main</code></pre>
+                </div>
+                <div class="info-box">
+                    <h3>مميزات GitHub:</h3>
+                    <ul>
+                        <li>استضافة أكوادك ومشاريعك</li>
+                        <li>العمل الجماعي والمشاركة</li>
+                        <li>إدارة المشاريع والمهام</li>
+                        <li>استضافة مواقعك مجاناً (GitHub Pages)</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- الصفحة 13: API -->
+            <section class="page">
+                <h2><i class="fas fa-plug"></i> واجهات البرمجة API</h2>
+                <div class="video-container">
+                    <a href="https://youtube.com/watch?v=api-restful-guide" target="_blank" class="video-link">
+                        <i class="fab fa-youtube"></i> اضغط هنا لمشاهدة شرح الفيديو الكامل
+                    </a>
+                </div>
+                <p>API (Application Programming Interface) هي مجموعة من القواعد التي تتيح التواصل بين التطبيقات:</p>
+                <div class="code-example">
+                    <h4>مثال على RESTful API:</h4>
+                    <pre><code class="language-javascript">// GET - الحصول على جميع المستخدمين
+fetch('/api/users')
+    .then(response => response.json())
+    .then(data => console.log(data));
+
+// POST - إنشاء مستخدم جديد
+fetch('/api/users', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ name: 'أحمد', email: 'ahmed@example.com' })
+})
+.then(response => response.json())
+.then(data => console.log(data));</code></pre>
+                </div>
+                <div class="info-box">
+                    <h3>طرق الطلب HTTP:</h3>
+                    <ul>
+                        <li>GET: استلام بيانات</li>
+                        <li>POST: إنشاء بيانات جديدة</li>
+                        <li>PUT: تحديث بيانات موجودة</li>
+                        <li>DELETE: حذف بيانات</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- الصفحة 14: أمثلة عملية -->
+            <section class="page">
+                <h2><i class="fas fa-project-diagram"></i> أمثلة عملية</h2>
+                <div class="video-container">
+                    <a href="https://youtube.com/watch?v=practical-projects" target="_blank" class="video-link">
+                        <i class="fab fa-youtube"></i> اضغط هنا لمشاهدة شرح الفيديو الكامل
+                    </a>
+                </div>
+                <p>دعونا نطبق ما تعلمناه في مشاريع واقعية:</p>
+                <div class="info-box">
+                    <h3>مشاريع مقترحة:</h3>
+                    <ul>
+                        <li>موقع شخصي بسيط</li>
+                        <li>تطبيق مهام (To-Do App)</li>
+                        <li>متجر إلكتروني مصغّر</li>
+                        <li>مدونة شخصية</li>
+                        <li>لوحة تحكم إدارية</li>
+                    </ul>
+                </div>
+                <button onclick="alert('ابدأ بمشروعك الأول اليوم!')">ابدأ الآن</button>
+            </section>
+
+            <!-- الصفحة 15: طريق الاحتراف -->
+            <section class="page">
+                <h2><i class="fas fa-graduation-cap"></i> طريق الاحتراف</h2>
+                <div class="video-container">
+                    <a href="https://youtube.com/watch?v=road-to-professional" target="_blank" class="video-link">
+                        <i class="fab fa-youtube"></i> اضغط هنا لمشاهدة شرح الفيديو الكامل
+                    </a>
+                </div>
+                <p>خطة متكاملة للوصول إلى مستوى احترافي في تطوير الويب:</p>
+                <div class="info-box">
+                    <h3>المراحل الأساسية:</h3>
+                    <ol>
+                        <li>الأساسيات (3-6 أشهر): HTML, CSS, JavaScript</li>
+                        <li>الأدوات والأطر (3-4 أشهر): React/Vue/Angular, Node.js</li>
+                        <li>التخصص (6-12 شهر): Front-End أو Back-End أو Full-Stack</li>
+                        <li>المحفظة: 5-10 مشاريع احترافية</li>
+                        <li>الوظيفة: التحضير للمقابلات والتقديم</li>
+                    </ol>
+                </div>
+            </section>
+
+            <!-- الصفحة 16: المصادر والمراجع -->
+            <section class="page">
+                <h2><i class="fas fa-book"></i> المصادر والمراجع</h2>
+                <div class="video-container">
+                    <a href="https://youtube.com/watch?v=resources-guide" target="_blank" class="video-link">
+                        <i class="fab fa-youtube"></i> اضغط هنا لمشاهدة شرح الفيديو الكامل
+                    </a>
+                </div>
+                <p>مجموعة مختارة من أفضل المصادر للاستمرار في التعلم:</p>
+                <div class="resources">
+                    <h3>منصات تعليمية:</h3>
+                    <ul>
+                        <li><a href="https://www.freecodecamp.org/" target="_blank">freeCodeCamp</a> - دورات مجانية كاملة</li>
+                        <li><a href="https://www.codecademy.com/" target="_blank">Codecademy</a> - تعلم تفاعلي</li>
+                        <li><a href="https://www.coursera.org/" target="_blank">Coursera</a> - دورات جامعية</li>
+                    </ul>
+                    <h3>الوثائق الرسمية:</h3>
+                    <ul>
+                        <li><a href="https://developer.mozilla.org/" target="_blank">MDN Web Docs</a></li>
+                        <li><a href="https://www.w3schools.com/" target="_blank">W3Schools</a></li>
+                        <li><a href="https://reactjs.org/docs" target="_blank">React Docs</a></li>
+                    </ul>
+                </div>
+                <div class="final-message">
+                    <h3>رسالة ختامية</h3>
+                    <p>تهانينا على إكمال هذا الدليل الشامل! 🎉</p>
+                    <p>أنا <strong>عبدالرحمن مرشد</strong> متواصل معك دائماً للإجابة على استفساراتك.</p>
+                    <p>تمنياتي لك بالتوفيق والنجاح في مسيرتك البرمجية! 💻✨</p>
+                </div>
+            </section>
+        </main>
+
+        <footer class="main-footer">
+            <span id="counter">1 / 16</span>
+            <div class="controls">
+                <button onclick="prevPage()"><i class="fas fa-chevron-right"></i> السابق</button>
+                <button onclick="nextPage()">التالي <i class="fas fa-chevron-left"></i></button>
+            </div>
+            <p class="copyright">© 2025 - جميع الحقوق محفوظة | عبدالرحمن مرشد (Abdulrahman Marshoud)</p>
+        </footer>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-css.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-jsx.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-typescript.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-sql.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js"></script>
+    <script src="js3.js"></script>
+</body>
+</html>
